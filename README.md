@@ -43,7 +43,7 @@ Right now, I'm focusing on web development, AI integration, and building product
 ## 🌐 Connect With Me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Pradnya_Prabawa-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
-[![Instagram](https://img.shields.io/badge/Instagram-@pradd.prbw-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradd.prbw/)
+[![Instagram](https://img.shields.io/badge/Instagram-@pradnya.pr-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradd.prbw/)
 [![GitHub](https://img.shields.io/badge/GitHub-Pradz7-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Pradz7)
 
 ---
