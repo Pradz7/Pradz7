@@ -36,6 +36,9 @@ I like turning ideas into products that are simple to use and reliable in everyd
 
 <div align="center">
 
-### ✨ Building smarter apps, one project at a time.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pradz7/Pradz7/output/snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/Pradz7/Pradz7/output/snake.svg" width="100%" alt="Snake eating my GitHub contribution graph" />
+</picture>
 
 </div>
