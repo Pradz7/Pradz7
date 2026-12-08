@@ -4,7 +4,7 @@
 
 ### Software Engineer | Mobile & Web Developer | AI Enthusiast
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=FFFFFF&center=true&vCenter=true&width=650&lines=Crafting+apps+for+Android%2C+iOS+and+web;Fixing+bugs+at+the+root%2C+not+the+surface;Always+curious%2C+always+shipping)](https://git.io/typing-svg)
+<img src="./typing.svg" width="650" alt="Crafting apps for Android, iOS and web. Fixing bugs at the root, not the surface. Always curious, always shipping." />
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradnya.pr/)
