@@ -1,7 +1,7 @@
 """Draw an animated snake that eats the contribution graph.
 
-The days appear one by one, then it enters from the left, grows by one segment for every active day it eats,
-leaves on the right, then the loop starts again.
+It enters from the left, grows by one segment for every active day it eats,
+leaves on the right, then the days reappear one by one and the loop restarts.
 """
 import json
 import os
@@ -172,8 +172,9 @@ def draw(food, columns, colors):
         print(f"falling back to the simple route: {problem}")
         cells = sweep(food, columns, length)
     check(cells, food)
-    # the snake waits off screen while the graph refills
-    cells = [cells[0]] * round(REFILL / STEP) + cells
+    # after leaving, the snake waits off screen while the graph refills
+    gone = len(cells) - 1
+    cells = cells + [cells[-1]] * round(REFILL / STEP)
     last = len(cells) - 1
     total = last * STEP
 
@@ -189,6 +190,8 @@ def draw(food, columns, colors):
 
     angle, face = 0, ["0%{transform:rotate(0deg)}"]
     for i in turns:
+        if heading[i] == (0, 0):
+            continue
         target = {(1, 0): 0, (0, 1): 90, (-1, 0): 180, (0, -1): 270}[heading[i]]
         angle += (target - angle + 180) % 360 - 180
         face.append(f"{pct(i)}{{transform:rotate({angle}deg)}}")
@@ -209,11 +212,11 @@ def draw(food, columns, colors):
         for y in range(7):
             grid.append(f'<rect x="{x * CELL + 2}" y="{y * CELL + 2}" width="12" height="12" rx="3" fill="{colors[0]}"/>')
     refill = round(REFILL / STEP) * 0.9
-    order = {cell: refill * (k + 1) / len(food) for k, cell in enumerate(sorted(food))}
+    order = {cell: gone + refill * (k + 1) / len(food) for k, cell in enumerate(sorted(food))}
     for n, ((x, y), level) in enumerate(sorted(food.items(), key=lambda f: cells.index(f[0]))):
         when = cells.index((x, y))
         eaten.append(when)
-        css.append(f"@keyframes e{n}{{0%{{opacity:0}}{pct(order[(x, y)])}{{opacity:1}}{pct(when)},100%{{opacity:0}}}}")
+        css.append(f"@keyframes e{n}{{0%{{opacity:1}}{pct(when)}{{opacity:0}}{pct(order[(x, y)])},100%{{opacity:1}}}}")
         grid.append(f'<rect x="{x * CELL + 2}" y="{y * CELL + 2}" width="12" height="12" rx="3" fill="{colors[level]}" '
                     f'style="animation:e{n} {total:.2f}s step-end infinite"/>')
 
