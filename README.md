@@ -12,8 +12,6 @@
 
 </div>
 
----
-
 ## 🚀 About Me
 
 I'm **Made M. Pradnya P.**, a software engineer who builds **mobile and web applications**.
@@ -26,13 +24,9 @@ I like turning ideas into products that are simple to use and reliable in everyd
 - 🌱 Always learning new tools and better ways to build
 - 🎯 Goal: Build products people enjoy using
 
----
-
 ## 🧰 Tech Toolbox
 
 <img src="./toolbox-compact.svg" width="720" alt="Kotlin, Swift, Dart, TypeScript, JavaScript, PHP, Python, Android, Jetpack Compose, SwiftUI, React Native, Flutter, Next.js, React, Laravel, Tailwind CSS, PostgreSQL, MySQL, Firebase, Gradle, Jest" />
-
----
 
 <div align="center">
 
