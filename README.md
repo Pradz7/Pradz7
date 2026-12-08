@@ -30,11 +30,7 @@ I like turning ideas into products that are simple to use and reliable in everyd
 
 ## 🧰 Tech Toolbox
 
-<div align="center">
-
 <img src="./toolbox.svg" width="720" alt="Kotlin, Swift, Dart, TypeScript, JavaScript, PHP, Python, Android, Jetpack Compose, SwiftUI, React Native, Flutter, Next.js, React, Laravel, Tailwind CSS, PostgreSQL, MySQL, Firebase, Gradle, Jest" />
-
-</div>
 
 ---
 
