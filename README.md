@@ -1,10 +1,14 @@
 <div align="center">
 
-# 👋 Hi, I'm Pradnya
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:00D8FF&height=200&section=header&text=Hi,%20I'm%20Pradnya&fontColor=ffffff&fontSize=48&fontAlignY=38" width="100%" alt="Hi, I'm Pradnya" />
 
-### AI Enthusiast | Web Developer | Builder of Smart Apps
+### Software Engineer | Mobile & Web Developer | AI Enthusiast
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=500&size=22&pause=1000&color=00D8FF&center=true&vCenter=true&width=650&lines=Building+AI-powered+web+applications;Exploring+Machine+Learning+and+AI;Turning+ideas+into+useful+products)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=00D8FF&center=true&vCenter=true&width=650&lines=Building+mobile+and+web+applications;Exploring+how+AI+makes+apps+useful;Turning+ideas+into+useful+products)](https://git.io/typing-svg)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradnya.pr/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Pradz7)
 
 </div>
 
@@ -12,44 +16,48 @@
 
 ## 🚀 About Me
 
-I'm **Made M. Pradnya P.**, a developer interested in building useful applications powered by **AI**.
+I'm **Made M. Pradnya P.**, a software engineer who builds **mobile and web applications**.
 
-I enjoy creating projects that combine clean user experience, practical features, and intelligent systems.  
-Right now, I'm focusing on web development, AI integration, and building products that solve real problems.
+I like turning ideas into products that are simple to use and reliable in everyday life. I care about clean design, readable code, and details that make an app feel good to use.
 
-- 🔭 Currently working on **web and mobile development**
-- 🌱 Learning more about **Flutter, Next.js, AI, and UI/UX**
-- 💡 Interested in creating apps that are simple, fast, and user-friendly
-- 🎯 Goal: Become a strong full-stack developer and build products people enjoy using
-  
+- 📱 Building **mobile and web apps**
+- 🧩 Enjoy solving problems and finding the **root cause** of bugs
+- 🤖 Exploring how **AI** can make apps more useful
+- 🌱 Always learning new tools and better ways to build
+- 🎯 Goal: Build products people enjoy using
+
 ---
 
 ## 🧰 Tech Toolbox
 
-![Python](https://img.shields.io/badge/Python-0F172A?style=for-the-badge&logo=python&logoColor=FFD43B)
-![JavaScript](https://img.shields.io/badge/JavaScript-222222?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-![TypeScript](https://img.shields.io/badge/TypeScript-0F172A?style=for-the-badge&logo=typescript&logoColor=3178C6)
+<div align="center">
 
-### Web Development
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-0B1120?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-111827?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+**Languages**
 
-### Database
-![MySQL](https://img.shields.io/badge/MySQL-003B57?style=for-the-badge&logo=mysql&logoColor=white)
+<img src="https://skillicons.dev/icons?i=kotlin,swift,ts,js,php,py" alt="Kotlin, Swift, TypeScript, JavaScript, PHP, Python" />
 
----
+**Mobile**
 
-## 🌐 Connect With Me
+<img src="https://skillicons.dev/icons?i=androidstudio,react" alt="Android, React Native" />
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Pradnya_Prabawa-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
-[![Instagram](https://img.shields.io/badge/Instagram-@pradnya.pr-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradd.prbw/)
-[![GitHub](https://img.shields.io/badge/GitHub-Pradz7-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Pradz7)
+<sub>Android · Jetpack Compose · SwiftUI · React Native</sub>
+
+**Web**
+
+<img src="https://skillicons.dev/icons?i=nextjs,react,laravel,tailwind" alt="Next.js, React, Laravel, Tailwind CSS" />
+
+**Database & Tools**
+
+<img src="https://skillicons.dev/icons?i=postgres,mysql,gradle,jest,firebase" alt="PostgreSQL, MySQL, Gradle, Jest, Firebase" />
+
+</div>
 
 ---
 
 <div align="center">
 
 ### ✨ Building smarter apps, one project at a time.
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:00D8FF&height=120&section=footer" width="100%" alt="" />
 
 </div>
