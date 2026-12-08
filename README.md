@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563EB,100:7C3AED&height=180&section=header&text=Hi,%20I'm%20Pradnya&fontColor=ffffff&fontSize=44&fontAlignY=36&animation=fadeIn" width="100%" alt="Hi, I'm Pradnya" />
+<img src="https://capsule-render.vercel.app/api?type=soft&color=161B22&height=140&text=Hi,%20I'm%20Pradnya&fontColor=818CF8&fontSize=40" width="100%" alt="Hi, I'm Pradnya" />
 
 ### Software Engineer | Mobile & Web Developer | AI Enthusiast
 
@@ -41,7 +41,5 @@ I like turning ideas into products that are simple to use and reliable in everyd
 <div align="center">
 
 ### ✨ Building smarter apps, one project at a time.
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563EB,100:7C3AED&height=100&section=footer" width="100%" alt="" />
 
 </div>
