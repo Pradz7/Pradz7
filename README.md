@@ -12,7 +12,7 @@
 
 </div>
 
-<img src="./about-cat-field.svg" width="100%" alt="About Me" />
+<img src="./about-cat-sky.svg" width="100%" alt="About Me" />
 
 I'm **Made M. Pradnya P.**, a software engineer who builds **mobile and web applications**.
 
