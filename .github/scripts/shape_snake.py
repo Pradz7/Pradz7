@@ -25,7 +25,9 @@ def heading_css(svg):
     return (f"@keyframes face{{{''.join(frames)}}}"
             f".face{{transform-origin:8px 8px;animation:face {duration} linear infinite}}"
             "@keyframes flick{0%,55%,100%{opacity:1}60%,95%{opacity:0}}"
-            ".tongue{animation:flick 700ms steps(1) infinite}")
+            ".tongue{animation:flick 700ms steps(1) infinite}"
+            "@keyframes blink{0%,92%{opacity:0}93%,100%{opacity:1}}"
+            ".lid{opacity:0;animation:blink 3s steps(1) infinite}")
 
 
 def segment(match):
@@ -41,6 +43,8 @@ def segment(match):
         for y in (4.8, 11.2):
             face += f'<circle cx="10" cy="{y}" r="2.6" style="fill:#fff"/>'
             face += f'<circle cx="10.8" cy="{y}" r="1.3" style="fill:#111"/>'
+            face += (f'<g class="lid"><circle cx="10" cy="{y}" r="2.8" style="fill:{COLORS[0]}"/>'
+                     f'<path d="M10 {y - 2.3:.1f}V{y + 2.3:.1f}" style="stroke:#111;stroke-width:1.2;stroke-linecap:round"/></g>')
         return f'<g class="s s0"><g class="face">{face}</g></g>'
     return body
 
