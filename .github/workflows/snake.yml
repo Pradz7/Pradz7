@@ -17,15 +17,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-dark.svg?palette=github-dark
-            dist/snake.svg?palette=github-light
-
-      - name: Reshape the snake
-        run: python3 .github/scripts/shape_snake.py dist/snake.svg dist/snake-dark.svg
+      - name: Draw the snake
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/snake.py "${{ github.repository_owner }}" dist
 
       - name: Publish to the output branch
         env:
