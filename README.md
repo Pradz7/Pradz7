@@ -12,19 +12,18 @@
 
 </div>
 
-## 🚀 About Me
-
+<img src="./about-cat.svg" width="720" alt="About Me" />
 I'm **Made M. Pradnya P.**, a software engineer who builds **mobile and web applications**.
 
 I like turning ideas into products that are simple to use and reliable in everyday life. I care about clean design, readable code, and details that make an app feel good to use.
 
-- 📱 Building **mobile and web apps**
-- 🧩 Enjoy solving problems and finding the **root cause** of bugs
-- 🤖 Exploring how **AI** can make apps more useful
-- 🌱 Always learning new tools and better ways to build
-- 🎯 Goal: Build products people enjoy using
+- Building **mobile and web apps**
+- Enjoy solving problems and finding the **root cause** of bugs
+- Exploring how **AI** can make apps more useful
+- Always learning new tools and better ways to build
+- Goal: Build products people enjoy using
 
-## 🧰 Tech Toolbox
+## Tech Toolbox
 
 <img src="./toolbox-compact.svg" width="720" alt="Kotlin, Swift, Dart, TypeScript, JavaScript, PHP, Python, Android, Jetpack Compose, SwiftUI, React Native, Flutter, Next.js, React, Laravel, Tailwind CSS, PostgreSQL, MySQL, Firebase, Gradle, Jest" />
 
