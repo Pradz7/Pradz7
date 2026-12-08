@@ -1,7 +1,7 @@
 """Draw an animated snake that eats the contribution graph.
 
-It enters from the left, grows by one segment for every active day it eats,
-leaves on the right, then the loop starts again with a full graph.
+The days appear one by one, then it enters from the left, grows by one segment for every active day it eats,
+leaves on the right, then the loop starts again.
 """
 import json
 import os
@@ -11,6 +11,7 @@ import urllib.request
 CELL = 16
 STEP = 0.18          # seconds per cell; higher is slower
 START_LENGTH = 4
+REFILL = 5.0         # seconds for the graph to fill up again, one day at a time
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 THEMES = {
     "snake-dark.svg": ["#161b22", "#033a16", "#196c2e", "#2ea043", "#56d364"],
@@ -32,34 +33,147 @@ def calendar(user, token):
 
 
 def route(food, columns, tail):
-    """Cells visited by the head, one per step, column by column from the left."""
-    cells = [(-3, 3)]
+    """Play the game: cells visited by the head, one per step.
 
-    def walk(x, y):
-        while cells[-1][0] != x:
-            cx, cy = cells[-1]
-            cells.append((cx + (1 if x > cx else -1), cy))
-        while cells[-1][1] != y:
-            cx, cy = cells[-1]
-            cells.append((cx, cy + (1 if y > cy else -1)))
+    Classic rules: move up, down, left or right, stay inside the walls, never
+    run into your own body, grow by one for every food. A cell can be reused
+    once the tail has left it. The only exits are the start and the end.
+    """
+    row = 3
+    path = [(x, row) for x in range(-3 - START_LENGTH, 1)]  # enter from the left
+    left = set(food)
+    left.discard(path[-1])
+    length = START_LENGTH + len(food) - len(left)
 
+    def neighbours(x, y):
+        for nx, ny in ((x + 1, y), (x, y + 1), (x, y - 1), (x - 1, y)):
+            if 0 <= nx < columns and 0 <= ny < 7:
+                yield nx, ny
+
+    def search(body, goals):
+        """Shortest moves from the head to each reachable goal, nearest first."""
+        size = len(body)
+        # a body cell is free once the tail has moved past it
+        free_after = {cell: size - k for k, cell in enumerate(body)}
+        came, frontier, d = {body[0]: None}, [body[0]], 0
+        while frontier:
+            d += 1
+            following = []
+            for cell in frontier:
+                for nxt in neighbours(*cell):
+                    if nxt in came or d < free_after.get(nxt, 0):
+                        continue
+                    came[nxt] = cell
+                    following.append(nxt)
+            for goal in sorted(g for g in following if g in goals):
+                moves, c = [], goal
+                while c != body[0]:
+                    moves.append(c)
+                    c = came[c]
+                yield moves[::-1]
+            frontier = following
+
+    def play(moves):
+        """Body, food and length after the moves, or None on a collision."""
+        trail, rest, size = list(path[-length:]), set(left), length
+        for cell in moves:
+            ate = cell in rest
+            if cell in trail[len(trail) - size + (0 if ate else 1):]:
+                return None
+            trail.append(cell)
+            if ate:
+                rest.discard(cell)
+                size += 1
+        return trail[-size:][::-1], rest, size
+
+    def can_follow_tail(body):
+        return next(search(body, {body[-1]}), None) is not None
+
+    def wander(body):
+        """A safe step that stays furthest from the tail."""
+        options = [(n, play([n])) for n in neighbours(*body[0])]
+        options = [(n, r) for n, r in options if r]
+        safe = [(n, r) for n, r in options if can_follow_tail(r[0])] or options
+        if not safe:
+            sys.exit("the snake is trapped")
+        tx, ty = body[-1]
+        return max(safe, key=lambda o: abs(o[0][0] - tx) + abs(o[0][1] - ty))[0]
+
+    while left:
+        if len(path) > 20000:
+            sys.exit("the snake could not finish the game")
+        body = path[-length:][::-1]
+        # nearest food that does not leave the snake trapped
+        for moves in search(body, left):
+            result = play(moves)
+            if result and (not result[1] or can_follow_tail(result[0])):
+                break
+        else:
+            moves = [wander(body)]
+        for cell in moves:
+            path.append(cell)
+            if cell in left:
+                left.discard(cell)
+                length += 1
+
+    # all eaten: head for the right wall, then slither out
+    wall = {(columns - 1, y) for y in range(7)}
+    while path[-1] not in wall:
+        if len(path) > 20000:
+            sys.exit("no way out")
+        body = path[-length:][::-1]
+        path += next(search(body, wall), None) or [wander(body)]
+    row = path[-1][1]
+    path += [(x, row) for x in range(columns, columns + tail + 4)]
+    return path[START_LENGTH:]
+
+
+def sweep(food, columns, tail):
+    """Fallback: only move right, up or down, so no cell is ever reused."""
+    best = {row: (0, []) for row in range(7)}  # entry row -> (steps, runs)
     for x in range(columns):
-        rows = sorted(y for fx, y in food if fx == x)
-        if not rows:
-            continue
-        here = cells[-1][1]
-        if abs(here - rows[-1]) < abs(here - rows[0]):
-            rows.reverse()
-        walk(x, rows[0])
-        walk(x, rows[-1])
-    # keep going until the whole tail is off the right edge
-    walk(columns + tail + 3, cells[-1][1])
-    return cells
+        rows = [y for fx, y in food if fx == x]
+        after = {}
+        for start, (steps, runs) in best.items():
+            for end in range(7):
+                if rows and not (min(start, end) <= min(rows) and max(start, end) >= max(rows)):
+                    continue
+                cost = steps + abs(end - start)
+                if end not in after or cost < after[end][0]:
+                    after[end] = (cost, runs + [(start, end)])
+        best = after
+    runs = min(best.values(), key=lambda v: v[0])[1]
+    cells = [(x, runs[0][0]) for x in range(-3, 0)]
+    for x, (start, end) in enumerate(runs):
+        step = 1 if end >= start else -1
+        cells += [(x, y) for y in range(start, end + step, step)]
+    return cells + [(x, runs[-1][1]) for x in range(columns, columns + tail + 4)]
+
+
+def check(cells, food):
+    """Replay the whole run and fail if the body ever overlaps itself."""
+    length, left = START_LENGTH, set(food)
+    for t, cell in enumerate(cells):
+        if cell in left:
+            left.discard(cell)
+            length += 1
+        body = cells[max(0, t - length + 1):t + 1]
+        assert len(body) == len(set(body)), f"collision at step {t}"
+        if t:
+            assert abs(cell[0] - cells[t - 1][0]) + abs(cell[1] - cells[t - 1][1]) == 1, f"jump at step {t}"
+    assert not left, "food left behind"
 
 
 def draw(food, columns, colors):
     length = START_LENGTH + len(food)
-    cells = route(food, columns, length)
+    try:
+        cells = route(food, columns, length)
+    except SystemExit as problem:
+        print(f"falling back to the simple route: {problem}")
+        cells = sweep(food, columns, length)
+    check(cells, food)
+    # the snake waits off screen while the graph refills
+    cells = [cells[0]] * round(REFILL / STEP) + cells
     last = len(cells) - 1
     total = last * STEP
 
@@ -94,28 +208,31 @@ def draw(food, columns, colors):
     for x in range(columns):
         for y in range(7):
             grid.append(f'<rect x="{x * CELL + 2}" y="{y * CELL + 2}" width="12" height="12" rx="3" fill="{colors[0]}"/>')
+    refill = round(REFILL / STEP) * 0.9
+    order = {cell: refill * (k + 1) / len(food) for k, cell in enumerate(sorted(food))}
     for n, ((x, y), level) in enumerate(sorted(food.items(), key=lambda f: cells.index(f[0]))):
         when = cells.index((x, y))
         eaten.append(when)
-        css.append(f"@keyframes e{n}{{0%{{opacity:1}}{pct(when)},100%{{opacity:0}}}}")
+        css.append(f"@keyframes e{n}{{0%{{opacity:0}}{pct(order[(x, y)])}{{opacity:1}}{pct(when)},100%{{opacity:0}}}}")
         grid.append(f'<rect x="{x * CELL + 2}" y="{y * CELL + 2}" width="12" height="12" rx="3" fill="{colors[level]}" '
                     f'style="animation:e{n} {total:.2f}s step-end infinite"/>')
 
     snake = []
-    for i in range(length - 1, -1, -1):  # tail first so the head is on top
-        # segment i runs i steps behind the head
-        delay = f"{-(total - i * STEP) if i else 0:.2f}s"
+    for i in range(2 * length - 2, -1, -1):  # half-cell dots, tail first
+        # dot i runs i half-steps behind the head
+        delay = f"{-(total - i * STEP / 2) if i else 0:.2f}s"
         style = f"animation-delay:{delay}"
-        if i >= START_LENGTH:
-            n = i - START_LENGTH
-            css.append(f"@keyframes g{n}{{0%{{opacity:0}}{pct(eaten[n])},100%{{opacity:1}}}}")
+        if i >= 2 * START_LENGTH:
+            n = i // 2 - START_LENGTH
+            if i % 2 == 0:  # both dots of a segment share it
+                css.append(f"@keyframes g{n}{{0%{{opacity:0}}{pct(eaten[n])},100%{{opacity:1}}}}")
             style = f"animation:move {total:.2f}s linear {delay} infinite,g{n} {total:.2f}s step-end infinite"
         if i:
-            shade = "#22c55e" if i % 2 else "#16a34a"
-            snake.append(f'<g class="seg" style="{style}"><circle cx="8" cy="8" r="8" fill="{shade}"/></g>')
+            shade = "#22c55e" if (i // 4) % 2 else "#16a34a"
+            snake.append(f'<g class="seg" style="{style}"><circle cx="8" cy="8" r="6" fill="{shade}"/></g>')
             continue
         head = ('<path class="tongue" d="M16 8H21L24 5.5M21 8L24 10.5" fill="none" stroke="#ef4444" '
-                'stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="8" r="9" fill="#4ade80"/>')
+                'stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="8" r="8" fill="#4ade80"/>')
         for y in (4.8, 11.2):
             head += (f'<circle cx="10" cy="{y}" r="2.6" fill="#fff"/><circle cx="10.8" cy="{y}" r="1.3" fill="#111"/>'
                      f'<g class="lid"><circle cx="10" cy="{y}" r="2.8" fill="#4ade80"/>'
