@@ -12,7 +12,7 @@
 
 </div>
 
-<img src="./about-cat.svg" width="720" alt="About Me" />
+<img src="./about-cat-grass.svg" width="720" alt="About Me" />
 I'm **Made M. Pradnya P.**, a software engineer who builds **mobile and web applications**.
 
 I like turning ideas into products that are simple to use and reliable in everyday life. I care about clean design, readable code, and details that make an app feel good to use.
