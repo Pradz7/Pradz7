@@ -1,14 +1,14 @@
 <div align="center">
 
-# Hi, I'm Pradnya
+<img src="./name.svg" width="420" alt="Hi, I'm Pradnya" />
 
 ### Software Engineer | Mobile & Web Developer | AI Enthusiast
 
 <img src="./typing-clean.svg" width="650" alt="Crafting apps for Android, iOS and web. Fixing bugs at the root, not the surface. Always curious, always shipping." />
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradnya.pr/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Pradz7)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-30363D?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
+[![Instagram](https://img.shields.io/badge/Instagram-30363D?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradnya.pr/)
+[![GitHub](https://img.shields.io/badge/GitHub-30363D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Pradz7)
 
 </div>
 
