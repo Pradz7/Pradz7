@@ -4,6 +4,7 @@ import re
 import sys
 
 SIZES = [18, 17, 16, 14.5]  # head to tail, on a 16px grid so they touch
+SLOWDOWN = 2  # higher is slower
 COLORS = ["#4ade80", "#22c55e", "#22c55e", "#16a34a"]
 
 
@@ -47,6 +48,7 @@ def segment(match):
 for path in sys.argv[1:]:
     with open(path) as f:
         svg = f.read()
+    svg = re.sub(r"(\d+)ms", lambda m: f"{int(m.group(1)) * SLOWDOWN}ms", svg)
     parts = re.findall(r'<rect class="s s\d"[^>]*/>', svg)
     if len(parts) != len(SIZES):
         sys.exit(f"{path}: expected {len(SIZES)} segments, found {len(parts)}")
