@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=soft&color=161B22&height=140&text=Hi,%20I'm%20Pradnya&fontColor=818CF8&fontSize=40" width="100%" alt="Hi, I'm Pradnya" />
+# Hi, I'm Pradnya
 
 ### Software Engineer | Mobile & Web Developer | AI Enthusiast
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=818CF8&center=true&vCenter=true&width=650&lines=Crafting+apps+for+Android%2C+iOS+and+web;Fixing+bugs+at+the+root%2C+not+the+surface;Always+curious%2C+always+shipping)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=FFFFFF&center=true&vCenter=true&width=650&lines=Crafting+apps+for+Android%2C+iOS+and+web;Fixing+bugs+at+the+root%2C+not+the+surface;Always+curious%2C+always+shipping)](https://git.io/typing-svg)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradnya.pr/)
