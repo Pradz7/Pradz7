@@ -22,6 +22,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/snake.py "${{ github.repository_owner }}" dist
 
+      - name: Draw the stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/stats.py "${{ github.repository_owner }}" dist
+
       - name: Publish to the output branch
         env:
           GH_TOKEN: ${{ github.token }}
