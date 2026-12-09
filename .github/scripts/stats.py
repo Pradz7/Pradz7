@@ -11,6 +11,13 @@ ICONS = {
 }
 
 
+FLAME = [
+    ["00010000", "00011000", "00111000", "01111100", "01121110", "11122111", "11222211", "01222210", "00111100"],
+    ["00000100", "00001100", "00011100", "00111110", "01112110", "11122211", "11222211", "01222210", "00111100"],
+    ["00001000", "00011000", "00011100", "01111110", "01112110", "11122211", "11222211", "01222210", "00111100"],
+]
+
+
 def days(user, token):
     query = ("query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{"
              "weeks{contributionDays{date contributionCount}}}}}}")
@@ -54,6 +61,16 @@ def pixels(rows, color, scale=3):
                    for y, r in enumerate(rows) for x, v in enumerate(r) if v == "1")
 
 
+def flame(outer, inner, scale=3):
+    parts = []
+    for n, rows in enumerate(FLAME, 1):
+        cells = "".join(
+            f'<rect x="{x * scale}" y="{y * scale}" width="{scale}" height="{scale}" fill="{inner if v == "2" else outer}"/>'
+            for y, r in enumerate(rows) for x, v in enumerate(r) if v != "0")
+        parts.append(f'<g class="fl f{n}">{cells}</g>')
+    return "".join(parts)
+
+
 def draw(values):
     tiles = [
         ("SCORE", f"{values[0]:,}", "last 12 months", "coin", "#f2cc60"),
@@ -72,6 +89,9 @@ text{{font-family:'SFMono-Regular',Menlo,Consolas,'Courier New',monospace}}
 @keyframes in{{to{{opacity:1}}}}
 .bob{{animation:bob 2.4s steps(1) infinite}}
 @keyframes bob{{0%{{transform:translateY(0)}}50%{{transform:translateY(-3px)}}}}
+.fl{{opacity:0;animation:fl .9s steps(1) infinite}}
+@keyframes fl{{0%{{opacity:1}}33.33%{{opacity:0}}100%{{opacity:0}}}}
+.f1{{animation-delay:0s}}.f2{{animation-delay:-.6s}}.f3{{animation-delay:-.3s}}
 </style>''']
     for i, (label, value, caption, icon, color) in enumerate(tiles):
         x = i * (tw + gap)
@@ -80,7 +100,7 @@ text{{font-family:'SFMono-Regular',Menlo,Consolas,'Courier New',monospace}}
 <text x="16" y="26" font-size="11" font-weight="700" letter-spacing="2" fill="{color}">{label}</text>
 <text x="16" y="62" font-size="28" font-weight="700" fill="var(--t)">{value}</text>
 <text x="16" y="82" font-size="11" fill="var(--m)">{caption}</text>
-<g class="bob" style="animation-delay:{i * 0.6}s"><g transform="translate({tw - 38:.1f},14)">{pixels(ICONS[icon], color, 3)}</g></g>
+<g class="bob" style="animation-delay:{i * 0.6}s"><g transform="translate({tw - 38:.1f},14)">{flame(color, "#f2cc60") if icon == "flame" else pixels(ICONS[icon], color, 3)}</g></g>
 </g></g>''')
     out.append("</svg>")
     return "\n".join(out)
