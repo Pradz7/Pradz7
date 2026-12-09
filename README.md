@@ -2,9 +2,9 @@
 
 <picture><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/header.svg?v=1" width="100%" alt="Hi, I'm Pradnya. Software Engineer, Mobile and Web Developer, AI Enthusiast. Crafting apps for Android, iOS and web. Fixing bugs at the root, not the surface. Always curious, always shipping." /></picture>
 
-<a href="https://www.linkedin.com/in/pradnya-prabawa/"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-linkedin.svg?v=1" width="180" alt="LinkedIn" /></a>
-<a href="https://www.instagram.com/pradnya.pr/"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-instagram.svg?v=1" width="180" alt="Instagram" /></a>
-<a href="https://github.com/Pradz7"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-github.svg?v=1" width="180" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/pradnya-prabawa/"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-linkedin.svg?v=2" width="180" alt="LinkedIn" /></a>
+<a href="https://www.instagram.com/pradnya.pr/"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-instagram.svg?v=2" width="180" alt="Instagram" /></a>
+<a href="https://github.com/Pradz7"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-github.svg?v=2" width="180" alt="GitHub" /></a>
 
 </div>
 
