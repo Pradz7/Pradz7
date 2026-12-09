@@ -13,8 +13,7 @@
 </div>
 
 <picture><img src="./about-cat-sky.svg" width="100%" alt="About Me" /></picture>
-
-<picture><img src="./about-card.svg?v=1" width="100%" alt="About Made M. Pradnya P.: software engineer building mobile and web applications. Proficiency: mobile and web apps. Objective: root-cause thinking. Main quest: always learning. Side quest: AI in apps. Endgame: build products people enjoy using." /></picture>
+<picture><img src="./about-card.svg?v=2" width="100%" alt="About Made M. Pradnya P.: software engineer building mobile and web applications. Proficiency: mobile and web apps. Objective: root-cause thinking. Main quest: always learning. Side quest: AI in apps. Endgame: build products people enjoy using." /></picture>
 
 ## Tech Toolbox
 
