@@ -14,7 +14,7 @@ text{font-family:'SFMono-Regular',Menlo,Consolas,'Courier New',monospace}
 <g class="in" transform="translate(0,-46)">
 <text x="0" y="68" font-size="26" font-weight="700" fill="var(--t)">I'M MADE M. <tspan style="text-decoration:underline;text-decoration-color:#3fb950;text-decoration-thickness:3px;text-underline-offset:5px">PRADNYA</tspan> P.</text>
 <text x="0" y="96" font-size="15" fill="var(--m)">CLASS <tspan fill="var(--g)">&gt;</tspan> <tspan fill="var(--t)" font-weight="700">Software Engineer</tspan></text>
-<text x="0" y="118" font-size="15" fill="var(--m)">SUB-CLASS <tspan fill="var(--g)">&gt;</tspan> <tspan fill="#58a6ff" font-weight="700">mobile and web applications</tspan></text>
+<text x="0" y="118" font-size="15" fill="var(--m)">SUB-CLASS <tspan fill="var(--g)">&gt;</tspan> <tspan fill="#58a6ff" font-weight="700">Mobile and Web applications</tspan></text>
 </g>
 <g class="in" style="animation-delay:.3s" transform="translate(0,-46)">
 <text x="0" y="156" font-size="13.5" fill="var(--m)">I like turning ideas into products that are simple to use</text>
