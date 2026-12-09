@@ -31,8 +31,8 @@ I like turning ideas into products that are simple to use and reliable in everyd
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pradz7/Pradz7/output/snake-dark.svg?v=6" />
-  <img src="https://raw.githubusercontent.com/Pradz7/Pradz7/output/snake.svg?v=6" width="100%" alt="Snake eating my GitHub contribution graph" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pradz7/Pradz7/output/snake-dark.svg?v=7" />
+  <img src="https://raw.githubusercontent.com/Pradz7/Pradz7/output/snake.svg?v=7" width="100%" alt="Snake eating my GitHub contribution graph" />
 </picture>
 
 </div>
