@@ -15,7 +15,7 @@
 <picture><img src="./about-cat-sky.svg" width="100%" alt="About Me" /></picture>
 <picture><img src="./about-card.svg?v=3" width="100%" alt="About Made M. Pradnya P.: software engineer building mobile and web applications. Proficiency: mobile and web apps. Objective: root-cause thinking. Main quest: always learning. Side quest: AI in apps. Endgame: build products people enjoy using." /></picture>
 
-<picture><img src="./toolbox-title.svg?v=2" width="100%" alt="Tech Toolbox" /></picture>
+<picture><img src="./toolbox-title.svg?v=3" width="100%" alt="Skills" /></picture>
 <picture><img src="./toolbox-compact.svg?v=4" width="100%" alt="Kotlin, Swift, Dart, TypeScript, JavaScript, PHP, Python, Android, Jetpack Compose, SwiftUI, React Native, Flutter, Next.js, React, Laravel, Tailwind CSS, PostgreSQL, MySQL, Firebase, Gradle, Jest" /></picture>
 
 <picture><img src="./stats-title.svg?v=2" width="100%" alt="Stats" /></picture>
