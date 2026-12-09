@@ -14,6 +14,7 @@ CELL = 16
 STEP = 0.22          # seconds per cell; higher is slower
 START_LENGTH = 4
 GAP = 1             # steps a cell stays off limits after the tail leaves it
+TAIL_ZONE = 2       # the head never touches the last cells of its own tail
 REFILL = 5.0         # seconds for the graph to fill up again, one day at a time
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 THEMES = {
@@ -49,7 +50,20 @@ def step(a, b):
     return dx, dy
 
 
-def route(food, columns, tail, wrap=True):
+def apart(a, b):
+    """Number of steps between two cells (the grid wraps vertically)."""
+    dy = abs(a[1] - b[1])
+    return abs(a[0] - b[0]) + min(dy, 7 - dy)
+
+
+def rubs_tail(body):
+    """True if the head (last cell of body, tail first) touches the tail end."""
+    if len(body) <= TAIL_ZONE + 2:
+        return False  # too short to have a tail apart from the neck
+    return any(apart(body[-1], cell) <= 1 for cell in body[:TAIL_ZONE])
+
+
+def route(food, columns, tail, wrap=True, strict=True):
     """Play the game: cells visited by the head, one per step.
 
     Classic rules: move up, down, left or right, never run into your own body,
@@ -105,6 +119,8 @@ def route(food, columns, tail, wrap=True):
             if ate:
                 rest.discard(cell)
                 size += 1
+            if strict and rubs_tail(trail[-size:]):
+                return None
         return trail[-size:][::-1], rest, size
 
     def can_follow_tail(body):
@@ -119,11 +135,7 @@ def route(food, columns, tail, wrap=True):
             sys.exit("the snake is trapped")
         tx, ty = body[-1]
 
-        def apart(cell):
-            up_down = abs(cell[1] - ty)
-            return abs(cell[0] - tx) + min(up_down, 7 - up_down)
-
-        return max(safe, key=lambda o: apart(o[0]))[0]
+        return max(safe, key=lambda o: apart(o[0], (tx, ty)))[0]
 
     while left:
         if len(path) > 20000:
@@ -176,7 +188,7 @@ def sweep(food, columns, tail):
     return cells + [(x, runs[-1][1]) for x in range(columns, columns + tail + 4)]
 
 
-def check(cells, food):
+def check(cells, food, strict=True):
     """Replay the whole run and fail if the body ever overlaps itself."""
     length, left = START_LENGTH, set(food)
     for t, cell in enumerate(cells):
@@ -185,6 +197,8 @@ def check(cells, food):
             length += 1
         body = cells[max(0, t - length + 1 - GAP):t + 1]
         assert len(body) == len(set(body)), f"collision at step {t}"
+        # (while it still has food to chase; the final slither out is on rails)
+        assert not (strict and left and rubs_tail(cells[max(0, t - length + 1):t + 1])), f"head rubs the tail at step {t}"
         if t:
             dx, dy = step(cells[t - 1], cell)
             assert abs(dx) + abs(dy) == 1, f"jump at step {t}"
@@ -193,17 +207,21 @@ def check(cells, food):
 
 def draw(food, columns, colors):
     length = START_LENGTH + len(food)
-    cells = None
-    for wrap in (True, False):  # the open top and bottom first, then the walled grid
+    cells, strict = None, True
+    # best first: open top and bottom, head keeps off the tail; then give up
+    # one nicety at a time
+    for wrap, strict in ((True, True), (True, False), (False, True), (False, False)):
         try:
-            cells = route(food, columns, length, wrap)
+            cells = route(food, columns, length, wrap, strict)
+            check(cells, food, strict)
             break
-        except SystemExit as problem:
-            print(f"route with wrap={wrap} failed: {problem}")
+        except (SystemExit, AssertionError) as problem:
+            cells = None
+            print(f"route with wrap={wrap}, strict={strict} failed: {problem}")
     if cells is None:
         print("falling back to the simple route")
-        cells = sweep(food, columns, length)
-    check(cells, food)
+        cells, strict = sweep(food, columns, length), False
+    check(cells, food, strict)
     # after leaving, the snake waits off screen while the graph refills
     gone = len(cells) - 1
     cells = cells + [cells[-1]] * round(REFILL / STEP)
