@@ -13,6 +13,7 @@ import urllib.request
 CELL = 16
 STEP = 0.22          # seconds per cell; higher is slower
 START_LENGTH = 4
+GAP = 1             # steps a cell stays off limits after the tail leaves it
 REFILL = 5.0         # seconds for the graph to fill up again, one day at a time
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 THEMES = {
@@ -72,8 +73,9 @@ def route(food, columns, tail, wrap=True):
     def search(body, goals):
         """Shortest moves from the head to each reachable goal, nearest first."""
         size = len(body)
-        # a body cell is free once the tail has moved past it
-        free_after = {cell: size - k for k, cell in enumerate(body)}
+        # a body cell is free once the tail has moved past it (plus a gap, so
+        # the head never rubs against the tail)
+        free_after = {cell: size - k + GAP for k, cell in enumerate(body)}
         came, frontier, d = {body[0]: None}, [body[0]], 0
         while frontier:
             d += 1
@@ -97,7 +99,7 @@ def route(food, columns, tail, wrap=True):
         trail, rest, size = list(path[-length:]), set(left), length
         for cell in moves:
             ate = cell in rest
-            if cell in trail[len(trail) - size + (0 if ate else 1):]:
+            if cell in trail[max(0, len(trail) - size + (0 if ate else 1) - GAP):]:
                 return None
             trail.append(cell)
             if ate:
@@ -181,7 +183,7 @@ def check(cells, food):
         if cell in left:
             left.discard(cell)
             length += 1
-        body = cells[max(0, t - length + 1):t + 1]
+        body = cells[max(0, t - length + 1 - GAP):t + 1]
         assert len(body) == len(set(body)), f"collision at step {t}"
         if t:
             dx, dy = step(cells[t - 1], cell)
