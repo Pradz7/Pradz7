@@ -18,6 +18,9 @@
 <picture><img src="./toolbox-title.svg" width="100%" alt="Tech Toolbox" /></picture>
 <picture><img src="./toolbox-compact.svg?v=3" width="100%" alt="Kotlin, Swift, Dart, TypeScript, JavaScript, PHP, Python, Android, Jetpack Compose, SwiftUI, React Native, Flutter, Next.js, React, Laravel, Tailwind CSS, PostgreSQL, MySQL, Firebase, Gradle, Jest" /></picture>
 
+<picture><img src="./stats-title.svg" width="100%" alt="Stats" /></picture>
+<picture><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/output/stats.svg?v=1" width="100%" alt="Contribution stats: score, combo, best combo and active days over the last 12 months" /></picture>
+
 <div align="center">
 
 <picture>
