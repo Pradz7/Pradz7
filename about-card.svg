@@ -11,7 +11,7 @@ text{font-family:'SFMono-Regular',Menlo,Consolas,'Courier New',monospace}
 @keyframes blink{50%{opacity:0}}
 </style>
 <g class="in" transform="translate(0,-46)">
-<text x="0" y="68" font-size="26" font-weight="700" fill="var(--t)">I'M MADE M. PRADNYA P.</text>
+<text x="0" y="68" font-size="26" font-weight="700" fill="var(--t)">I'M MADE M. <tspan style="text-decoration:underline;text-decoration-color:#3fb950;text-decoration-thickness:3px;text-underline-offset:5px">PRADNYA</tspan> P.</text>
 <text x="0" y="96" font-size="15" fill="var(--m)">CLASS <tspan fill="var(--g)">&gt;</tspan> <tspan fill="var(--t)" font-weight="700">Software Engineer</tspan></text>
 <text x="0" y="118" font-size="15" fill="var(--m)">SUB-CLASS <tspan fill="var(--g)">&gt;</tspan> <tspan fill="#58a6ff" font-weight="700">mobile and web applications</tspan></text>
 </g>
