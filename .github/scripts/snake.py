@@ -2,6 +2,8 @@
 
 It enters from the left, grows by one segment for every active day it eats,
 leaves on the right, then the days reappear one by one and the loop restarts.
+Like the classic game, the top and bottom edges are open: leave through the
+bottom and you come back in from the top (and the other way round).
 """
 import json
 import os
@@ -9,7 +11,7 @@ import sys
 import urllib.request
 
 CELL = 16
-STEP = 0.18          # seconds per cell; higher is slower
+STEP = 0.22          # seconds per cell; higher is slower
 START_LENGTH = 4
 REFILL = 5.0         # seconds for the graph to fill up again, one day at a time
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
@@ -32,12 +34,27 @@ def calendar(user, token):
     return reply["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
 
 
-def route(food, columns, tail):
+def step(a, b):
+    """Move from cell a to the neighbouring cell b, as (dx, dy).
+
+    The grid wraps vertically, so going from the last row to the first (or the
+    other way round) is a single step down (or up).
+    """
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    if dy == -6:
+        dy = 1
+    elif dy == 6:
+        dy = -1
+    return dx, dy
+
+
+def route(food, columns, tail, wrap=True):
     """Play the game: cells visited by the head, one per step.
 
-    Classic rules: move up, down, left or right, stay inside the walls, never
-    run into your own body, grow by one for every food. A cell can be reused
-    once the tail has left it. The only exits are the start and the end.
+    Classic rules: move up, down, left or right, never run into your own body,
+    grow by one for every food. A cell can be reused once the tail has left it.
+    The top and bottom edges wrap around (unless wrap is False); the left and
+    right walls are solid, and the only exits are the start and the end.
     """
     row = 3
     path = [(x, row) for x in range(-3 - START_LENGTH, 1)]  # enter from the left
@@ -47,6 +64,8 @@ def route(food, columns, tail):
 
     def neighbours(x, y):
         for nx, ny in ((x + 1, y), (x, y + 1), (x, y - 1), (x - 1, y)):
+            if wrap:
+                ny %= 7
             if 0 <= nx < columns and 0 <= ny < 7:
                 yield nx, ny
 
@@ -97,7 +116,12 @@ def route(food, columns, tail):
         if not safe:
             sys.exit("the snake is trapped")
         tx, ty = body[-1]
-        return max(safe, key=lambda o: abs(o[0][0] - tx) + abs(o[0][1] - ty))[0]
+
+        def apart(cell):
+            up_down = abs(cell[1] - ty)
+            return abs(cell[0] - tx) + min(up_down, 7 - up_down)
+
+        return max(safe, key=lambda o: apart(o[0]))[0]
 
     while left:
         if len(path) > 20000:
@@ -160,16 +184,22 @@ def check(cells, food):
         body = cells[max(0, t - length + 1):t + 1]
         assert len(body) == len(set(body)), f"collision at step {t}"
         if t:
-            assert abs(cell[0] - cells[t - 1][0]) + abs(cell[1] - cells[t - 1][1]) == 1, f"jump at step {t}"
+            dx, dy = step(cells[t - 1], cell)
+            assert abs(dx) + abs(dy) == 1, f"jump at step {t}"
     assert not left, "food left behind"
 
 
 def draw(food, columns, colors):
     length = START_LENGTH + len(food)
-    try:
-        cells = route(food, columns, length)
-    except SystemExit as problem:
-        print(f"falling back to the simple route: {problem}")
+    cells = None
+    for wrap in (True, False):  # the open top and bottom first, then the walled grid
+        try:
+            cells = route(food, columns, length, wrap)
+            break
+        except SystemExit as problem:
+            print(f"route with wrap={wrap} failed: {problem}")
+    if cells is None:
+        print("falling back to the simple route")
         cells = sweep(food, columns, length)
     check(cells, food)
     # after leaving, the snake waits off screen while the graph refills
@@ -184,9 +214,23 @@ def draw(food, columns, colors):
     def at(cell):
         return f"translate({cell[0] * CELL}px,{cell[1] * CELL}px)"
 
-    heading = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(cells, cells[1:])]
+    heading = [step(a, b) for a, b in zip(cells, cells[1:])]
     turns = [i for i in range(1, last) if heading[i] != heading[i - 1]]
-    move = "".join(f"{pct(i)}{{transform:{at(cells[i])}}}" for i in [0, *turns, last])
+    # steps that cross the top or bottom edge: the snake slides half way out of
+    # one edge, then jumps to the matching spot half way in from the other edge
+    wraps = {i for i in range(last) if abs(cells[i + 1][1] - cells[i][1]) == 6}
+    keys = sorted({0, last, *turns, *wraps, *(i + 1 for i in wraps)})
+    blink = 0.0001  # in percent of the loop: short enough to look instant
+    frames = []
+    for i in keys:
+        frames.append(f"{pct(i)}{{transform:{at(cells[i])}}}")
+        if i in wraps:
+            x, y = cells[i]
+            down = heading[i][1] > 0
+            out, back = (6.5, -0.5) if down else (-0.5, 6.5)
+            frames.append(f"{pct(i + 0.5)}{{transform:{at((x, out))}}}")
+            frames.append(f"{100 * (i + 0.5) / last + blink:.4f}%{{transform:{at((x, back))}}}")
+    move = "".join(frames)
 
     angle, face = 0, ["0%{transform:rotate(0deg)}"]
     for i in turns:
