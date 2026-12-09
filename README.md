@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./name.svg" width="420" alt="Hi, I'm Pradnya" />
+<picture><img src="./name.svg" width="420" alt="Hi, I'm Pradnya" /></picture>
 
 ### Software Engineer | Mobile & Web Developer | AI Enthusiast
 
-<img src="./typing-clean.svg" width="650" alt="Crafting apps for Android, iOS and web. Fixing bugs at the root, not the surface. Always curious, always shipping." />
+<picture><img src="./typing-clean.svg" width="650" alt="Crafting apps for Android, iOS and web. Fixing bugs at the root, not the surface. Always curious, always shipping." /></picture>
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-30363D?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradnya-prabawa/)
 [![Instagram](https://img.shields.io/badge/Instagram-30363D?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pradnya.pr/)
@@ -12,7 +12,7 @@
 
 </div>
 
-<img src="./about-cat-sky.svg" width="100%" alt="About Me" />
+<picture><img src="./about-cat-sky.svg" width="100%" alt="About Me" /></picture>
 
 I'm **Made M. Pradnya P.**, a software engineer who builds **mobile and web applications**.
 
@@ -26,7 +26,7 @@ I like turning ideas into products that are simple to use and reliable in everyd
 
 ## Tech Toolbox
 
-<img src="./toolbox-compact.svg?v=2" width="100%" alt="Kotlin, Swift, Dart, TypeScript, JavaScript, PHP, Python, Android, Jetpack Compose, SwiftUI, React Native, Flutter, Next.js, React, Laravel, Tailwind CSS, PostgreSQL, MySQL, Firebase, Gradle, Jest" />
+<picture><img src="./toolbox-compact.svg?v=2" width="100%" alt="Kotlin, Swift, Dart, TypeScript, JavaScript, PHP, Python, Android, Jetpack Compose, SwiftUI, React Native, Flutter, Next.js, React, Laravel, Tailwind CSS, PostgreSQL, MySQL, Firebase, Gradle, Jest" /></picture>
 
 <div align="center">
 
