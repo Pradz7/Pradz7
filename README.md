@@ -4,7 +4,7 @@
 
 <a href="https://www.linkedin.com/in/pradnya-prabawa/"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-linkedin.svg?v=2" width="180" alt="LinkedIn" /></a>
 <a href="https://www.instagram.com/pradnya.pr/"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-instagram.svg?v=3" width="180" alt="Instagram" /></a>
-<a href="https://github.com/Pradz7"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-github.svg?v=5" width="180" alt="GitHub" /></a>
+<a href="https://github.com/Pradz7"><img src="https://raw.githubusercontent.com/Pradz7/Pradz7/main/btn-github.svg?v=6" width="180" alt="GitHub" /></a>
 
 </div>
 
